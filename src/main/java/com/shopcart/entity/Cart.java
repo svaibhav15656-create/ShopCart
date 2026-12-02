@@ -16,7 +16,7 @@ public class Cart {
     @JoinColumn(name = "owner_id")
     private User owner;
 
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
+   @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItem> items = new ArrayList<>();
 
     public Long getId() { return id; }

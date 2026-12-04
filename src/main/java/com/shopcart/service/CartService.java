@@ -74,6 +74,7 @@ public class CartService {
         return CartMapper.toResponse(cart);
     }
 
+    @Transactional 
     public CheckoutResponse checkout(Long cartId, Long userId) {
         Cart cart = cartRepository.findByIdWithItems(cartId)
                 .orElseThrow(() -> new ResourceNotFoundException("Cart not found: " + cartId));

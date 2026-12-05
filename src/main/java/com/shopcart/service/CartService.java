@@ -79,6 +79,8 @@ public class CartService {
         Cart cart = cartRepository.findByIdWithItems(cartId)
                 .orElseThrow(() -> new ResourceNotFoundException("Cart not found: " + cartId));
 
+
+        checkOwner(cart, userId);
         BigDecimal total = BigDecimal.ZERO;
         int units = 0;
 
